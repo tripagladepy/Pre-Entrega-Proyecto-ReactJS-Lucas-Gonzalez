@@ -1,87 +1,92 @@
+
 import { useState } from "react";
+import {
+  addDoc,
+  collection,
+  serverTimestamp,
+} from "firebase/firestore";
+
+import { db } from "../../firebase/config";
 import FormProducto from "./FormProducto";
 
-const FormProductContainer = () => {
+const FormProductoContainer = () => {
   const [datosForm, setDatosForm] = useState({
     nombre: "",
     precio: "",
-    stock: "", 
+    stock: "",
+    urlImagen: "",
   });
-  const [imagen, setImagen] = useState(null);
+
   const [cargando, setCargando] = useState(false);
+  const [error, setError] = useState("");
 
   const manejarCambio = (evento) => {
     const { name, value } = evento.target;
-    setDatosForm({
-      ...datosForm,
-      [name]: value,
-    });
-  };
 
-  const manejarCambioImagen = (evento) => {
-    setImagen(evento.target.files[0]);
+    setDatosForm((datosAnteriores) => ({
+      ...datosAnteriores,
+      [name]: value,
+    }));
   };
 
   const manejarEnvio = async (evento) => {
     evento.preventDefault();
-    // Validamos que el usuario haya seleccionado una imagen
-    if (!imagen) {
-      alert("Por favor, selecciona una imagen para el producto.");
+    setError("");
+
+    const nombre = datosForm.nombre.trim();
+    const precio = Number(datosForm.precio);
+    const stock = Number(datosForm.stock);
+    const urlImagen = datosForm.urlImagen.trim();
+
+    if (!nombre || precio <= 0 || stock < 0) {
+      setError("Revisá el nombre, precio y stock.");
+      return;
+    }
+
+    if (!urlImagen) {
+      setError("Pegá una URL de imagen del producto.");
       return;
     }
 
     setCargando(true);
 
-    // --- Logica para subir la imagen a Imgbb ---
-    const apiKey = "4bc89d90e5ba2ca799b0f1339650ce18";
-    const formData = new FormData();
-    formData.append("image", imagen);
-
     try {
-      console.log("Subiendo imagen a Imgbb...");
-      const respuestaImgbb = await fetch(
-        `https://api.imgbb.com/1/upload?key=${apiKey}`,
-        {
-          method: "POST",
-          body: formData,
-        },
-      );
+      await addDoc(collection(db, "productos"), {
+        nombre,
+        precio,
+        stock,
+        imagen: urlImagen,
+        creadoEn: serverTimestamp(),
+      });
 
-      const datosImgbb = await respuestaImgbb.json();
-      if (datosImgbb.success) {
-        console.log("Imagen subida con éxito. URL:", datosImgbb.data.url);
+      alert("Producto guardado correctamente.");
 
-        // Unimos la URL de la imagen con el resto de los datos del formulario
-        const productoCompleto = {
-          ...datosForm,
-          urlImagen: datosImgbb.data.url,
-        }
-
-        console.log(
-          "Enviando los siguientes datos COMPLETOS a la API:",
-          productoCompleto,
-        );
-        
-      } else {
-        throw new Error("La subida de la imagen a Imgbb falló.");
-      }
+      setDatosForm({
+        nombre: "",
+        precio: "",
+        stock: "",
+        urlImagen: "",
+      });
     } catch (error) {
-      console.error("Error en el proceso de envío:", error);
-      alert("Hubo un error al subir la imagen. Por favor, intentá de nuevo.");
+      console.error(error);
+      setError("No se pudo guardar el producto en Firebase.");
     } finally {
       setCargando(false);
     }
   };
 
   return (
-    <FormProducto
-      manejarCambio={manejarCambio}
-      manejarEnvio={manejarEnvio}
-      manejarCambioImagen={manejarCambioImagen}
-      datosForm={datosForm}
-      cargando={cargando}
-    />
+    <>
+      <FormProducto
+        manejarCambio={manejarCambio}
+        manejarEnvio={manejarEnvio}
+        datosForm={datosForm}
+        cargando={cargando}
+      />
+
+      {error && <p role="alert">{error}</p>}
+    </>
   );
 };
 
-export default FormProductContainer;
+export default FormProductoContainer;

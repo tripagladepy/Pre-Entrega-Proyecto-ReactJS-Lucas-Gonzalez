@@ -1,4 +1,8 @@
+
 import { useState, useEffect } from "react";
+import { collection, getDocs } from "firebase/firestore";
+
+import { db } from "../../firebase/config";
 import ItemList from "./ItemList";
 import estilos from "./ItemListContainer.module.css";
 
@@ -8,23 +12,42 @@ const ItemListContainer = () => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetch("/datos/productos.json")
-      .then(res => {
-        if (!res.ok) throw new Error("No se pudo cargar productos");
-        return res.json();
-      })
-      .then(datos => setProductos(datos))
-      .catch(err => setError(err.message))
-      .finally(() => setCargando(false));
+    const obtenerProductos = async () => {
+      try {
+        const consulta = await getDocs(collection(db, "productos"));
+
+        const listaProductos = consulta.docs.map((documento) => ({
+          id: documento.id,
+          ...documento.data(),
+        }));
+
+        setProductos(listaProductos);
+      } catch (error) {
+        console.error("Error al obtener productos:", error);
+        setError("No se pudieron cargar los productos.");
+      } finally {
+        setCargando(false);
+      }
+    };
+
+    obtenerProductos();
   }, []);
 
-  if (cargando) 
-    return <div className={estilos.statusMessage}>Cargando productos...</div>;
-  
+  if (cargando) {
+    return (
+      <div className={estilos.statusMessage}>
+        Cargando productos...
+      </div>
+    );
+  }
 
-  if (error) 
-    return <div className={estilos.statusMessage}>Error: {error}</div>;
-  
+  if (error) {
+    return (
+      <div className={estilos.statusMessage}>
+        Error: {error}
+      </div>
+    );
+  }
 
   return (
     <section className={estilos.container}>
