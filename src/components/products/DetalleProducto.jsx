@@ -1,41 +1,56 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
+import { doc, getDoc } from "firebase/firestore";
+
+import { db } from "../../firebase/config";
+import { useCarrito } from "../../context/useCarrito.js";
+
 import styles from "./DetalleProducto.module.css";
 
 const DetalleProducto = () => {
   const { id } = useParams();
+  const { agregarProducto } = useCarrito();
 
   const [producto, setProducto] = useState(null);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetch("/datos/productos.json")
-      .then((res) => {
-        if (!res.ok) {
-          throw new Error("No se pudo cargar el producto");
-        }
+    const obtenerProducto = async () => {
+      try {
+        setCargando(true);
+        setError(null);
 
-        return res.json();
-      })
-      .then((datos) => {
-        const productoEncontrado = datos.find(
-          (producto) => producto.id === Number(id)
-        );
+        const referenciaProducto = doc(db, "productos", id);
+        const documentoProducto = await getDoc(referenciaProducto);
 
-        if (!productoEncontrado) {
+        if (!documentoProducto.exists()) {
           throw new Error("No se encontró el producto");
         }
 
-        setProducto(productoEncontrado);
-      })
-      .catch((err) => {
+        setProducto({
+          id: documentoProducto.id,
+          ...documentoProducto.data(),
+        });
+      } catch (err) {
+        console.error("Error al obtener el producto:", err);
         setError(err.message);
-      })
-      .finally(() => {
+      } finally {
         setCargando(false);
-      });
+      }
+    };
+
+    obtenerProducto();
   }, [id]);
+
+  const manejarAgregar = () => {
+    if (!producto || producto.stock <= 0) {
+      return;
+    }
+
+    agregarProducto(producto);
+    alert("¡Producto agregado al carrito!");
+  };
 
   if (cargando) {
     return (
@@ -80,15 +95,19 @@ const DetalleProducto = () => {
           <h1 className={styles.title}>{producto.nombre}</h1>
 
           <p className={styles.price}>
-            ARS ${producto.precio.toLocaleString("es-AR")}
+            ARS ${Number(producto.precio).toLocaleString("es-AR")}
           </p>
 
-          <p>
-            Stock disponible: {producto.stock}
-          </p>
+          <p>Stock disponible: {producto.stock}</p>
 
-          <button className={styles.buyButton}>
-            Agregar al carrito
+          <button
+            className={styles.buyButton}
+            onClick={manejarAgregar}
+            disabled={producto.stock <= 0}
+          >
+            {producto.stock > 0
+              ? "Agregar al carrito"
+              : "Sin stock"}
           </button>
         </div>
       </div>

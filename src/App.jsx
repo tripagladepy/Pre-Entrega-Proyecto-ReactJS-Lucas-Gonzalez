@@ -6,6 +6,7 @@ import FormProductoContainer from "./components/products/FormProductoContainer";
 import Carrito from "./components/carrito/Carrito";
 import Login from "./components/auth/Login";
 import RutaProtegida from "./components/auth/RutaProtegida";
+import EditarProductoContainer from "./components/products/EditarProductoContainer";
 import "./App.css";
 
 const App = () => {
@@ -29,6 +30,15 @@ const App = () => {
           element={
             <RutaProtegida soloAdmin>
               <FormProductoContainer />
+            </RutaProtegida>
+          }
+        />
+
+        <Route
+          path="/admin/editar-producto/:id"
+          element={
+            <RutaProtegida soloAdmin>
+              <EditarProductoContainer />
             </RutaProtegida>
           }
         />

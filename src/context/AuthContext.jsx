@@ -6,7 +6,13 @@ import {
   signInWithEmailAndPassword,
   signOut,
 } from "firebase/auth";
-import { doc, getDoc } from "firebase/firestore";
+
+import {
+  doc,
+  getDoc,
+  setDoc,
+  serverTimestamp,
+} from "firebase/firestore";
 
 import { auth, db } from "../firebase/config";
 import { AuthContext } from "./AuthContext.js";
@@ -38,7 +44,9 @@ export function AuthProvider({ children }) {
             usuarioActual.uid
           );
 
-          const documentoUsuario = await getDoc(referenciaUsuario);
+          const documentoUsuario = await getDoc(
+            referenciaUsuario
+          );
 
           if (documentoUsuario.exists()) {
             const datosUsuario = documentoUsuario.data();
@@ -58,12 +66,32 @@ export function AuthProvider({ children }) {
     return cancelarSuscripcion;
   }, []);
 
-  const registrar = (email, password) => {
-    return createUserWithEmailAndPassword(auth, email, password);
+  const registrar = async (email, password) => {
+    const credenciales =
+      await createUserWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
+
+    await setDoc(
+      doc(db, "usuarios", credenciales.user.uid),
+      {
+        email: credenciales.user.email,
+        rol: "usuario",
+        creadoEn: serverTimestamp(),
+      }
+    );
+
+    return credenciales;
   };
 
   const iniciarSesion = (email, password) => {
-    return signInWithEmailAndPassword(auth, email, password);
+    return signInWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
   };
 
   const cerrarSesion = () => {

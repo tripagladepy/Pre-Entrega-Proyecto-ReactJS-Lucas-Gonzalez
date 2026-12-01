@@ -11,3 +11,37 @@
   padding: 4rem 1rem;
   color: var(--clr-muted);
 }
+
+
+.buscador {
+    width: 100%;
+    max-width: 420px;
+    padding: 12px 14px;
+    margin: 16px 0 24px;
+    border: 1px solid #d8dee8;
+    border-radius: 10px;
+    font: inherit;
+}
+
+.paginacion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin: 28px 0;
+    flex-wrap: wrap;
+}
+
+.paginacion button {
+    padding: 10px 16px;
+    border: 1px solid #d8dee8;
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+    font: inherit;
+}
+
+.paginacion button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
