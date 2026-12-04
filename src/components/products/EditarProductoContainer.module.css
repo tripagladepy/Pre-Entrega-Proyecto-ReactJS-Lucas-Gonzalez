@@ -1,0 +1,263 @@
+
+.pageContainer {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+.formCard {
+  overflow: hidden;
+  border: 1px solid #e5e5d9;
+  border-radius: 22px;
+  background: #fffefa;
+  box-shadow: 0 8px 28px rgb(45 62 43 / 7%);
+}
+
+.formHeader {
+  padding: 2.5rem 2rem 1.75rem;
+  border-bottom: 1px solid #e7e6d9;
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgb(226 237 218 / 65%),
+      transparent 45%
+    ),
+    #fffefa;
+  text-align: center;
+}
+
+.eyebrow {
+  color: #527750;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.iconCircle {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  margin: 1.1rem auto;
+  border-radius: 50%;
+  background: #edf2e7;
+  font-size: 1.8rem;
+}
+
+.formHeader h1 {
+  margin: 0 0 0.6rem;
+  color: #243b2b;
+  font-size: 1.8rem;
+}
+
+.formHeader p {
+  max-width: 430px;
+  margin: 0 auto;
+  color: #778477;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+  padding: 2rem 2.4rem;
+}
+
+.fieldsRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.field label {
+  color: #243b2b;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.field input {
+  width: 100%;
+  min-height: 49px;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid #e1e3d7;
+  border-radius: 10px;
+  background: #fffefa;
+  color: #243b2b;
+  font: inherit;
+  font-size: 0.9rem;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.field input::placeholder {
+  color: #a2aaa0;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: #789775;
+  box-shadow: 0 0 0 3px rgb(82 119 80 / 12%);
+}
+
+.helperText {
+  color: #899487;
+  font-size: 0.76rem;
+}
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 1rem;
+  border: 1px solid #e5e7dc;
+  border-radius: 12px;
+  background: #f8f8f0;
+}
+
+.preview span {
+  color: #527750;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.preview img {
+  display: block;
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #fffefa;
+}
+
+.errorMessage {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid #f0d0c9;
+  border-radius: 9px;
+  background: #fff3ef;
+  color: #b34f42;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.saveButton,
+.cancelButton,
+.secondaryButton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.saveButton {
+  background: #527750;
+  color: white;
+}
+
+.saveButton:hover:not(:disabled) {
+  background: #3f633e;
+  transform: translateY(-1px);
+}
+
+.cancelButton,
+.secondaryButton {
+  border: 1px solid #e1e3d7;
+  background: #fffefa;
+  color: #657461;
+}
+
+.cancelButton:hover:not(:disabled),
+.secondaryButton:hover {
+  background: #f1f3e9;
+}
+
+.saveButton:disabled,
+.cancelButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.formFooter {
+  padding: 1.2rem;
+  border-top: 1px solid #e7e6d9;
+  background: #f8f8f0;
+  color: #879381;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.statusContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  max-width: 500px;
+  margin: 4rem auto;
+  padding: 2rem;
+  color: #778477;
+  text-align: center;
+}
+
+.loader {
+  width: 34px;
+  height: 34px;
+  border: 3px solid #e3e9dc;
+  border-top-color: #527750;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .pageContainer {
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  .formHeader {
+    padding: 2rem 1.25rem 1.5rem;
+  }
+
+  .formHeader h1 {
+    font-size: 1.55rem;
+  }
+
+  .form {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .fieldsRow {
+    grid-template-columns: 1fr;
+  }
+}

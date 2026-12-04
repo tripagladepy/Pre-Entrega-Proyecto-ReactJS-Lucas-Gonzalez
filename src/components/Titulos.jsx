@@ -1,11 +1,12 @@
-import estilo from "./Titulos.module.css"
 
-const Titulos = ({children}) => {
-  return(
-    <div className={estilo.contenedor}>
+import styles from "./Titulos.module.css";
+
+const Titulos = ({ children }) => {
+  return (
+    <section className={styles.contenedor}>
       {children}
-    </div>
-  )
-}
+    </section>
+  );
+};
 
-export default Titulos
+export default Titulos;

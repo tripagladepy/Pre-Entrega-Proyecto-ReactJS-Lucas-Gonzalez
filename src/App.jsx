@@ -1,5 +1,7 @@
+
 import { Routes, Route } from "react-router-dom";
 import Layout from "./components/layouts/Layout";
+import Bienvenida from "./components/Bienvenida";
 import ItemListContainer from "./components/products/ItemListContainer";
 import DetalleProducto from "./components/products/DetalleProducto";
 import FormProductoContainer from "./components/products/FormProductoContainer";
@@ -12,17 +14,13 @@ import "./App.css";
 const App = () => {
   return (
     <Routes>
-      {/* Login fuera del Layout */}
       <Route path="/login" element={<Login />} />
 
-      {/* Rutas que comparten Layout */}
       <Route element={<Layout />}>
-        <Route index element={<h1>Inicio</h1>} />
+        <Route index element={<Bienvenida />} />
 
         <Route path="/contacto" element={<h1>Contacto</h1>} />
-
         <Route path="/productos" element={<ItemListContainer />} />
-
         <Route path="/producto/:id" element={<DetalleProducto />} />
 
         <Route

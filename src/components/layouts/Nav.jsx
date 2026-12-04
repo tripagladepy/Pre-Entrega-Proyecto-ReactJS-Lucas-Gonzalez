@@ -1,11 +1,14 @@
 
-import { Link, useNavigate } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/useAuth.js";
 import styles from "./Nav.module.css";
 
 const Nav = () => {
   const { usuario, rol, cargando, cerrarSesion } = useAuth();
   const navigate = useNavigate();
+
+  const obtenerClaseLink = ({ isActive }) =>
+    `${styles.navLink} ${isActive ? styles.active : ""}`;
 
   const manejarCerrarSesion = async () => {
     try {
@@ -18,48 +21,48 @@ const Nav = () => {
   };
 
   return (
-    <nav className={styles.navContainer}>
+    <nav className={styles.navContainer} aria-label="Navegación principal">
       <ul className={styles.navList}>
         <li>
-          <Link to="/" className={styles.navLink}>
+          <NavLink to="/" end className={obtenerClaseLink}>
             Inicio
-          </Link>
+          </NavLink>
         </li>
 
         <li>
-          <Link to="/productos" className={styles.navLink}>
+          <NavLink to="/productos" className={obtenerClaseLink}>
             Productos
-          </Link>
+          </NavLink>
         </li>
 
         <li>
-          <Link to="/carrito" className={styles.navLink}>
+          <NavLink to="/carrito" className={obtenerClaseLink}>
             Carrito
-          </Link>
+          </NavLink>
         </li>
 
         <li>
-          <Link to="/contacto" className={styles.navLink}>
+          <NavLink to="/contacto" className={obtenerClaseLink}>
             Contacto
-          </Link>
+          </NavLink>
         </li>
 
         {!cargando && !usuario && (
           <li>
-            <Link to="/login" className={styles.navLink}>
+            <NavLink to="/login" className={obtenerClaseLink}>
               Iniciar sesión
-            </Link>
+            </NavLink>
           </li>
         )}
 
         {!cargando && usuario && rol === "admin" && (
           <li>
-            <Link
+            <NavLink
               to="/admin/agregar-producto"
-              className={styles.navLink}
+              className={obtenerClaseLink}
             >
               Agregar producto
-            </Link>
+            </NavLink>
           </li>
         )}
 

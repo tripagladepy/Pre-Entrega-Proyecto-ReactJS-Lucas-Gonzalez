@@ -1,47 +1,226 @@
+
 .container {
   width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem;
 }
 
-.statusMessage {
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+.header {
   text-align: center;
-  padding: 4rem 1rem;
-  color: var(--clr-muted);
+  margin-bottom: 2.5rem;
 }
 
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 0.8rem;
+  color: #52764f;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.header h1 {
+  margin-bottom: 0.65rem;
+  color: #203c30;
+}
+
+.header p {
+  color: #718078;
+  font-size: 1rem;
+}
+
+.catalogoControles {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.searchWrapper {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.95rem;
+  pointer-events: none;
+}
 
 .buscador {
-    width: 100%;
-    max-width: 420px;
-    padding: 12px 14px;
-    margin: 16px 0 24px;
-    border: 1px solid #d8dee8;
-    border-radius: 10px;
-    font: inherit;
+  width: 100%;
+  min-height: 50px;
+  padding: 0.8rem 2.8rem;
+  border: 1px solid #dfe5d8;
+  border-radius: 12px;
+  background: #fffefa;
+  color: #203c30;
+  font: inherit;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.buscador::placeholder {
+  color: #a1aaa0;
+}
+
+.buscador:focus {
+  border-color: #66865f;
+  box-shadow: 0 0 0 3px rgb(102 134 95 / 12%);
+}
+
+.limpiarBusqueda {
+  position: absolute;
+  top: 50%;
+  right: 0.8rem;
+  transform: translateY(-50%);
+  color: #718078;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.limpiarBusqueda:hover {
+  color: #203c30;
+}
+
+.resultados {
+  margin: 0;
+  color: #718078;
+  font-size: 0.875rem;
 }
 
 .paginacion {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 16px;
-    margin: 28px 0;
-    flex-wrap: wrap;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin: 3rem 0 1rem;
 }
 
-.paginacion button {
-    padding: 10px 16px;
-    border: 1px solid #d8dee8;
-    border-radius: 8px;
-    background: white;
-    cursor: pointer;
-    font: inherit;
+.paginacion span {
+  color: #718078;
+  font-size: 0.9rem;
+}
+
+.paginacion strong {
+  color: #203c30;
+}
+
+.paginacion button,
+.emptyState button {
+  padding: 0.75rem 1.2rem;
+  border: 1px solid #dfe5d8;
+  border-radius: 10px;
+  background: #fffefa;
+  color: #355b3a;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.paginacion button:hover:not(:disabled),
+.emptyState button:hover {
+  background: #52764f;
+  color: white;
 }
 
 .paginacion button:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4rem 1.5rem;
+  border: 1px solid #e4e8dc;
+  border-radius: 18px;
+  background: #fffefa;
+  text-align: center;
+}
+
+.emptyState span {
+  margin-bottom: 1rem;
+  font-size: 2.5rem;
+}
+
+.emptyState h2 {
+  margin-bottom: 0.5rem;
+  color: #203c30;
+  font-size: 1.3rem;
+}
+
+.emptyState p {
+  margin-bottom: 1.5rem;
+  color: #718078;
+}
+
+.statusMessage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 250px;
+  color: #718078;
+  text-align: center;
+}
+
+.loader {
+  width: 20px;
+  height: 20px;
+  border: 3px solid #dfe5d8;
+  border-top-color: #52764f;
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 650px) {
+  .container {
+    padding: 2.5rem 1rem;
+  }
+
+  .header {
+    margin-bottom: 2rem;
+  }
+
+  .catalogoControles {
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: 1.5rem;
+  }
+
+  .searchWrapper {
+    max-width: none;
+  }
+
+  .resultados {
+    text-align: right;
+  }
+
+  .paginacion {
+    gap: 0.75rem;
+  }
+
+  .paginacion button {
+    padding: 0.7rem 0.85rem;
+    font-size: 0.85rem;
+  }
+
+  .paginacion span {
+    font-size: 0.8rem;
+  }
 }
